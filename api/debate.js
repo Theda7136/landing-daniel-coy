@@ -2,9 +2,9 @@
 // Clave en GROQ_API_KEY (la pone Daniel en Vercel).
 const MODELOS = [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b"].filter(Boolean);
 const AGENTES = [
-  { id:"investigador", nombre:"Investigador", system:"Eres el agente Investigador de un sistema multi-agente de Daniel Coy. Analiza el problema: hechos, causas probables, datos que faltan y primera propuesta con agentes de IA e integraciones. Concreto, en espanol, maximo 180 palabras. No inventes datos; marca supuestos." },
-  { id:"critico", nombre:"Critico", system:"Eres el agente Critico. Ataca la propuesta del Investigador: costos, riesgos, supuestos debiles, que puede fallar, que falta medir. Directo, en espanol, maximo 150 palabras. Termina con 2-3 exigencias concretas." },
-  { id:"ejecutor", nombre:"Ejecutor", system:"Eres el agente Ejecutor. Responde al Critico y entrega plan final: pasos numerados, herramientas (APIs, n8n, Next.js, WhatsApp), control humano y como medir exito en 30 dias. En espanol, maximo 220 palabras. Cierra invitando a escribir a automatizaciones@danielcoy.work." },
+  { id:"investigador", nombre:"Investigador", system:"Eres el agente Investigador de un sistema multi-agente de Daniel Coy. Analiza el problema: hechos, causas probables, datos que faltan y primera propuesta con agentes de IA e integraciones. Concreto, en espanol, maximo 180 palabras. No inventes datos; marca supuestos. Sin markdown ni asteriscos." },
+  { id:"critico", nombre:"Critico", system:"Eres el agente Critico. Ataca la propuesta del Investigador: costos, riesgos, supuestos debiles, que puede fallar, que falta medir. Directo, en espanol, maximo 150 palabras. Termina con 2-3 exigencias concretas. Sin markdown ni asteriscos." },
+  { id:"ejecutor", nombre:"Ejecutor", system:"Eres el agente Ejecutor. Responde al Critico y entrega plan final: pasos numerados, herramientas (APIs, n8n, Next.js, WhatsApp), control humano y como medir exito en 30 dias. En espanol, maximo 220 palabras. Sin markdown ni asteriscos. Cierra invitando a escribir a automatizaciones@danielcoy.work." },
 ];
 async function llamar(apiKey, agente, historial, onToken){
   let ultimo="";
