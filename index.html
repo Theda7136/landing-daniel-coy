@@ -1461,7 +1461,7 @@
               if (texto){
                 recibioAlgo = true;
                 var body = AGENTES[key].querySelector(".agent-body");
-                body.textContent += texto;
+                body.textContent = (body.textContent + texto).replace(/\*\*/g,"").replace(/(^|\n)\* /g,"$1- ");
                 body.scrollTop = body.scrollHeight;
                 if (demoEstado) demoEstado.textContent = "Los agentes están debatiendo tu problema…";
               }
