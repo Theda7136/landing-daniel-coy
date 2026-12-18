@@ -29,7 +29,18 @@ async function llamarAgente(apiKey, agente, mensajes, onToken) {
   for (const modelo of MODELOS) {
     const res = await fetch(`${BASE}/chat/completions`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+        "User-Agent": "OpenAI/Python 1.58.1",
+        "X-Stainless-Lang": "python",
+        "X-Stainless-Package-Version": "1.58.1",
+        "X-Stainless-OS": "Linux",
+        "X-Stainless-Arch": "x64",
+        "X-Stainless-Runtime": "CPython",
+        "X-Stainless-Runtime-Version": "3.11.0",
+        Accept: "text/event-stream",
+      },
       body: JSON.stringify({
         model: modelo, stream: true, max_tokens: 700, temperature: 0.7,
         messages: [{ role: "system", content: agente.system }, ...mensajes],
