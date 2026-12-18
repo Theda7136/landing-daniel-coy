@@ -39,7 +39,8 @@ export default async function handler(req,res){
   if(problema.length<10){res.status(400).json({error:"Describe tu problema con mas detalle"});return;}
   res.writeHead(200,{"Content-Type":"text/event-stream; charset=utf-8","Cache-Control":"no-cache, no-transform",Connection:"keep-alive"});
   const enviar=o=>res.write(`data: ${JSON.stringify(o)}\n\n`);
-  let historial=`Problema del visitante: ${problema}`;
+  const en=req.body?.idioma==="en";
+  let historial=(en?"Visitor problem (answer in English, no markdown): ":"Problema del visitante: ")+problema;
   try{
     for(const agente of AGENTES){
       enviar({agente:agente.id,nombre:agente.nombre,inicio:true});
