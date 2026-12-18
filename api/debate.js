@@ -1,7 +1,7 @@
 // Demo multi-agente: Investigador -> Critico -> Ejecutor via Agent Router.
 // Clave en variable de entorno AGENT_ROUTER_API_KEY (la pone Daniel en Vercel).
 const BASE = "https://agentrouter.org/v1";
-const MODEL = process.env.AGENT_ROUTER_MODEL || "gemini-4-neon1";
+const MODELOS = [process.env.AGENT_ROUTER_MODEL, "gemini-4-neon1", "gemini-4-neon", "gemini-4-carbon"].filter(Boolean);
 
 const AGENTES = [
   {
@@ -25,49 +25,51 @@ const AGENTES = [
 ];
 
 async function llamarAgente(apiKey, agente, mensajes, onToken) {
-  const res = await fetch(`${BASE}/chat/completions`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: MODEL,
-      stream: true,
-      max_tokens: 700,
-      temperature: 0.7,
-      messages: [{ role: "system", content: agente.system }, ...mensajes],
-    }),
-  });
-  if (!res.ok || !res.body) {
-    throw new Error(`Agent Router ${res.status}`);
-  }
-  const reader = res.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  let completo = "";
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    const lineas = buffer.split("\n");
-    buffer = lineas.pop() || "";
-    for (const linea of lineas) {
-      const limpia = linea.trim();
-      if (!limpia.startsWith("data:")) continue;
-      const datos = limpia.slice(5).trim();
-      if (datos === "[DONE]") continue;
-      try {
-        const json = JSON.parse(datos);
-        const token = json.choices?.[0]?.delta?.content || "";
-        if (token) {
-          completo += token;
-          onToken(token);
-        }
-      } catch {}
+  let ultimoError = "";
+  for (const modelo of MODELOS) {
+    const res = await fetch(`${BASE}/chat/completions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model: modelo, stream: true, max_tokens: 700, temperature: 0.7,
+        messages: [{ role: "system", content: agente.system }, ...mensajes],
+      }),
+    });
+    if (!res.ok || !res.body) {
+      ultimoError = `${modelo}: HTTP ${res.status} ${(await res.text().catch(()=>"")).slice(0,200)}`;
+      continue;
     }
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "", completo = "", crudo = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const chunk = decoder.decode(value, { stream: true });
+      crudo += chunk; buffer += chunk;
+      const lineas = buffer.split("\n"); buffer = lineas.pop() || "";
+      for (const linea of lineas) {
+        const limpia = linea.trim();
+        if (!limpia.startsWith("data:")) continue;
+        const datos = limpia.slice(5).trim();
+        if (datos === "[DONE]") continue;
+        try {
+          const json = JSON.parse(datos);
+          const token = json.choices?.[0]?.delta?.content || json.choices?.[0]?.message?.content || "";
+          if (token) { completo += token; onToken(token); }
+        } catch {}
+      }
+    }
+    if (completo.trim()) return completo;
+    // Respuesta no-stream o error en JSON
+    try {
+      const json = JSON.parse(crudo);
+      const texto = json.choices?.[0]?.message?.content || "";
+      if (texto) { onToken(texto); return texto; }
+      ultimoError = `${modelo}: ${JSON.stringify(json).slice(0,200)}`;
+    } catch { ultimoError = `${modelo}: respuesta vacia ${crudo.slice(0,200)}`; }
   }
-  return completo;
+  throw new Error(ultimoError || "Sin respuesta del proveedor");
 }
 
 export default async function handler(req, res) {
@@ -104,7 +106,7 @@ export default async function handler(req, res) {
       enviar({ agente: agente.id, fin: true });
     }
   } catch (e) {
-    enviar({ error: "La demo tuvo un problema. Intentalo de nuevo en un momento." });
+    console.error("debate error", e.message); enviar({ error: "La demo tuvo un problema: " + String(e.message).slice(0,180) });
   }
   res.write("data: [DONE]\n\n");
   res.end();
