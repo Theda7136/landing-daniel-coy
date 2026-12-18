@@ -1,0 +1,111 @@
+// Demo multi-agente: Investigador -> Critico -> Ejecutor via Agent Router.
+// Clave en variable de entorno AGENT_ROUTER_API_KEY (la pone Daniel en Vercel).
+const BASE = "https://agentrouter.org/v1";
+const MODEL = process.env.AGENT_ROUTER_MODEL || "gemini-4-neon1";
+
+const AGENTES = [
+  {
+    id: "investigador",
+    nombre: "Investigador",
+    system:
+      "Eres el agente Investigador de un sistema multi-agente de Daniel Coy. Analiza el problema del visitante: estructura hechos, causas probables, datos que faltan y una primera propuesta de solucion con agentes de IA e integraciones. Se concreto, en espanol, maximo 180 palabras. No inventes datos del negocio; marca supuestos.",
+  },
+  {
+    id: "critico",
+    nombre: "Critico",
+    system:
+      "Eres el agente Critico. Ataca la propuesta del Investigador: costos, riesgos, supuestos debiles, que puede fallar, que falta medir. Se directo y util, en espanol, maximo 150 palabras. Termina con 2-3 exigencias concretas para la solucion final.",
+  },
+  {
+    id: "ejecutor",
+    nombre: "Ejecutor",
+    system:
+      "Eres el agente Ejecutor. Responde a las objeciones del Critico y entrega el plan final: pasos numerados, herramientas (APIs, n8n, Next.js, WhatsApp, etc.), punto de control humano y como medir exito en 30 dias. En espanol, maximo 220 palabras. Cierra invitando a escribir a automatizaciones@danielcoy.work para implementarlo.",
+  },
+];
+
+async function llamarAgente(apiKey, agente, mensajes, onToken) {
+  const res = await fetch(`${BASE}/chat/completions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: MODEL,
+      stream: true,
+      max_tokens: 700,
+      temperature: 0.7,
+      messages: [{ role: "system", content: agente.system }, ...mensajes],
+    }),
+  });
+  if (!res.ok || !res.body) {
+    throw new Error(`Agent Router ${res.status}`);
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let completo = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lineas = buffer.split("\n");
+    buffer = lineas.pop() || "";
+    for (const linea of lineas) {
+      const limpia = linea.trim();
+      if (!limpia.startsWith("data:")) continue;
+      const datos = limpia.slice(5).trim();
+      if (datos === "[DONE]") continue;
+      try {
+        const json = JSON.parse(datos);
+        const token = json.choices?.[0]?.delta?.content || "";
+        if (token) {
+          completo += token;
+          onToken(token);
+        }
+      } catch {}
+    }
+  }
+  return completo;
+}
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    res.status(405).json({ error: "Metodo no permitido" });
+    return;
+  }
+  const apiKey = process.env.AGENT_ROUTER_API_KEY;
+  if (!apiKey) {
+    res.status(503).json({ error: "Demo aun no configurada" });
+    return;
+  }
+  const problema = String(req.body?.problema || "").slice(0, 500).trim();
+  if (problema.length < 10) {
+    res.status(400).json({ error: "Describe tu problema con un poco mas de detalle" });
+    return;
+  }
+
+  res.writeHead(200, {
+    "Content-Type": "text/event-stream; charset=utf-8",
+    "Cache-Control": "no-cache, no-transform",
+    Connection: "keep-alive",
+  });
+  const enviar = (obj) => res.write(`data: ${JSON.stringify(obj)}\n\n`);
+
+  const historial = [{ role: "user", content: `Problema del visitante: ${problema}` }];
+  try {
+    for (const agente of AGENTES) {
+      enviar({ agente: agente.id, nombre: agente.nombre, inicio: true });
+      const texto = await llamarAgente(apiKey, agente, historial, (token) =>
+        enviar({ agente: agente.id, texto: token })
+      );
+      historial.push({ role: "assistant", content: `${agente.nombre}: ${texto}` });
+      enviar({ agente: agente.id, fin: true });
+    }
+  } catch (e) {
+    enviar({ error: "La demo tuvo un problema. Intentalo de nuevo en un momento." });
+  }
+  res.write("data: [DONE]\n\n");
+  res.end();
+}
