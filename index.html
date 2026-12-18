@@ -527,6 +527,24 @@
       @keyframes dotBlink{ 0%,100%{ opacity:.25; transform:scale(.8);} 50%{ opacity:1; transform:scale(1.25);} }
       @keyframes agentDone{ from{ transform:translateY(-3px) scale(1.01);} to{ transform:none;} }
       @media (prefers-reduced-motion:reduce){ .agent.active,.agent.active::before,.agent.active .agent-av{ animation:none; } }
+
+      /* agentes trabajando: anillo girando + puntos + escaneo */
+      .agent-av{ position:relative; }
+      .agent.active .agent-av::before{ content:""; position:absolute; inset:-7px; border-radius:18px;
+        border:2px solid transparent; border-top-color:#E8E8E3; border-right-color:rgba(232,232,227,.35);
+        animation:spinRing .9s linear infinite; }
+      .agent.active .agent-av::after{ content:""; position:absolute; width:9px; height:9px; border-radius:50%;
+        background:#E8E8E3; top:-9px; left:50%; margin-left:-4px; transform-origin:4px 31px;
+        animation:orbit .9s linear infinite; box-shadow:0 0 10px rgba(232,232,227,.9); }
+      .agent.active .agent-top::after{ content:"● ● ●"; margin-left:10px; font-size:9px; letter-spacing:3px;
+        color:#E8E8E3; animation:typingDots 1s ease-in-out infinite; }
+      .agent.active::after{ content:""; position:absolute; left:0; right:0; height:2px; top:0;
+        background:linear-gradient(90deg,transparent,#E8E8E3,transparent);
+        animation:scanLine 1.6s ease-in-out infinite; }
+      @keyframes spinRing{ to{ transform:rotate(360deg);} }
+      @keyframes orbit{ to{ transform:rotate(360deg);} }
+      @keyframes typingDots{ 0%,100%{ opacity:.25; transform:translateY(0);} 50%{ opacity:1; transform:translateY(-2px);} }
+      @keyframes scanLine{ 0%{ top:0; opacity:0;} 15%{ opacity:1;} 85%{ opacity:1;} 100%{ top:100%; opacity:0;} }
       /* ---------- contact ---------- */
       .contact{
         background:linear-gradient(145deg,var(--navy) 0%, #252523 60%, #333330 135%);
