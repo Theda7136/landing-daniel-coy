@@ -8,10 +8,11 @@ const AGENTES = [
 ];
 async function llamar(apiKey, agente, historial, onToken){
   let ultimo="";
+  for(let intento=0;intento<3;intento++){
   for(const modelo of MODELOS){
     const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",
       headers:{"Content-Type":"application/json",Authorization:`Bearer ${apiKey}`},
-      body:JSON.stringify({model:modelo,stream:true,max_tokens:700,temperature:0.7,
+      body:JSON.stringify({model:modelo,stream:true,max_tokens:500,temperature:0.7,
         messages:[{role:"system",content:agente.system},{role:"user",content:historial}]})});
     if(!res.ok||!res.body){ ultimo=`${modelo}: HTTP ${res.status} ${(await res.text().catch(()=>"")).slice(0,200)}`; continue; }
     const reader=res.body.getReader(), dec=new TextDecoder();
@@ -25,6 +26,8 @@ async function llamar(apiKey, agente, historial, onToken){
           if(t){completo+=t; onToken(t);} }catch{} } }
     if(completo.trim()) return completo;
     ultimo=`${modelo}: respuesta vacia`;
+  }
+  await new Promise(r=>setTimeout(r,1500*(intento+1)));
   }
   throw new Error(ultimo||"Sin respuesta de Groq");
 }
