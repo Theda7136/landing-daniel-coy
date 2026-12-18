@@ -6,14 +6,14 @@ const AGENTES = [
   { id:"critico", nombre:"Critico", system:"Eres el agente Critico. Ataca la propuesta del Investigador: costos, riesgos, supuestos debiles, que puede fallar, que falta medir. Directo, en espanol, maximo 150 palabras. Termina con 2-3 exigencias concretas. Sin markdown ni asteriscos." },
   { id:"ejecutor", nombre:"Ejecutor", system:"Eres el agente Ejecutor. Responde al Critico y entrega plan final: pasos numerados, herramientas (APIs, n8n, Next.js, WhatsApp), control humano y como medir exito en 30 dias. En espanol, maximo 220 palabras. Sin markdown ni asteriscos. Cierra invitando a escribir a automatizaciones@danielcoy.work." },
 ];
-async function llamar(apiKey, agente, historial, onToken){
+async function llamar(apiKey, agente, historial, onToken, en){
   let ultimo="";
   for(let intento=0;intento<3;intento++){
   for(const modelo of MODELOS){
     const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",
       headers:{"Content-Type":"application/json",Authorization:`Bearer ${apiKey}`},
       body:JSON.stringify({model:modelo,stream:true,max_tokens:500,temperature:0.7,
-        messages:[{role:"system",content:agente.system},{role:"user",content:historial}]})});
+        messages:[{role:"system",content:agente.system+(en?" IMPORTANT: Answer entirely in English. No Spanish words. No markdown.":"")},{role:"user",content:historial}]})});
     if(!res.ok||!res.body){ ultimo=`${modelo}: HTTP ${res.status} ${(await res.text().catch(()=>"")).slice(0,200)}`; continue; }
     const reader=res.body.getReader(), dec=new TextDecoder();
     let buffer="", completo="";
@@ -44,7 +44,7 @@ export default async function handler(req,res){
   try{
     for(const agente of AGENTES){
       enviar({agente:agente.id,nombre:agente.nombre,inicio:true});
-      const texto=await llamar(apiKey,agente,historial,t=>enviar({agente:agente.id,texto:t}));
+      const texto=await llamar(apiKey,agente,historial,t=>enviar({agente:agente.id,texto:t}),en);
       historial+=`\n\n${agente.nombre}: ${texto}`;
       enviar({agente:agente.id,fin:true});
     }
