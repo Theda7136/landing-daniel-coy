@@ -644,7 +644,7 @@
             <h1>Agentes de IA que investigan, debaten entre sí y <span class="grad">resuelven problemas reales.</span></h1>
             <p class="hero-sub">Soy <b>Daniel Coy Muñoz</b>, desarrollador Full Stack independiente (Danic TechDev). No construyo solo automatizaciones de citas o agendas: desarrollo <b>sistemas de agentes</b> que investigan, proponen soluciones, se critican entre ellos, ejecutan tareas y entregan un resultado <b>con evidencia y revisión humana</b> antes de actuar.</p>
             <div class="hero-ctas">
-              <a class="btn btn-primary" href="mailto:automatizaciones@danielcoy.work?subject=Quiero%20explorar%20un%20sistema%20de%20agentes%20para%20mi%20problema">Contar mi problema en 15 min
+              <a class="btn btn-primary" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=automatizaciones@danielcoy.work&su=Quiero%20explorar%20un%20sistema%20de%20agentes%20para%20mi%20problema">Contar mi problema en 15 min
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
               <a class="btn btn-ghost" href="#casos">Ver cómo trabajan mis sistemas</a>
@@ -787,7 +787,7 @@
             <div class="est-result">
               <div class="big"><span id="est-horas">14</span> <small>horas / mes</small></div>
               <p>Eso son <b id="est-dias">22 días laborales al año</b> dedicados a una sola tarea que un agente puede investigar, preparar y dejar lista para que tu equipo solo revise y decida.</p>
-              <a class="btn btn-primary" id="est-cta" href="mailto:automatizaciones@danielcoy.work?subject=Quiero%20delegar%20una%20tarea%20a%20un%20sistema%20de%20agentes">Quiero delegar esa tarea
+              <a class="btn btn-primary" id="est-cta" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=automatizaciones@danielcoy.work&su=Quiero%20delegar%20una%20tarea%20a%20un%20sistema%20de%20agentes">Quiero delegar esa tarea
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
             </div>
@@ -974,7 +974,7 @@
 
             <div class="demo-cta" id="demoCta">
               <p><b>Esto fue un debate corto sobre un texto.</b> Con tus datos reales, tus herramientas conectadas por API y revisión humana, el mismo sistema trabaja sobre tu operación completa.</p>
-              <a class="btn btn-primary" id="demoCtaBtn" href="mailto:automatizaciones@danielcoy.work?subject=Quiero%20un%20sistema%20de%20agentes%20para%20mi%20problema">Quiero esto en mi empresa
+              <a class="btn btn-primary" id="demoCtaBtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=automatizaciones@danielcoy.work&su=Quiero%20un%20sistema%20de%20agentes%20para%20mi%20problema">Quiero esto en mi empresa
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
             </div>
@@ -1134,7 +1134,7 @@
               <button type="submit" class="btn btn-primary" style="justify-content:center;">Abrir el correo listo para enviar
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
               </button>
-              <p class="form-note">El botón arma el mensaje en tu propio correo (mailto) dirigido a automatizaciones@danielcoy.work. Nada se envía sin que tú lo confirmes.</p>
+              <p class="form-note">El botón abre Gmail con el mensaje armado dirigido a automatizaciones@danielcoy.work. Nada se envía sin que tú lo confirmes.</p>
             </form>
           </div>
         </div>
@@ -1291,7 +1291,7 @@
             " veces por semana, toma " + min + " minutos y la hacen " + per +
             (per === 1 ? " persona" : " personas") + " (unas " + Math.round(horasMes) +
             " horas al mes). Quiero ver si un sistema de agentes puede asumirla con revisión humana.";
-          estCta.href = "mailto:automatizaciones@danielcoy.work?subject=" +
+          estCta.target="_blank"; estCta.href = "https://mail.google.com/mail/?view=cm&fs=1&to=automatizaciones@danielcoy.work&su=" +
             encodeURIComponent("Quiero delegar una tarea a un sistema de agentes") +
             "&body=" + encodeURIComponent(body);
         }
@@ -1352,7 +1352,7 @@
             var subject = tipo + " — desde danielcoy.work";
             var body = "Hola Daniel, soy " + nombre + ".\n\n" + msg + "\n\n— Enviado desde el formulario de danielcoy.work";
             var a = document.createElement("a");
-            a.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+            a.target="_blank"; a.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -1565,8 +1565,7 @@
             });
 
             if (demoCtaBtn){
-              demoCtaBtn.href = "mailto:" + EMAIL +
-                "?subject=" + encodeURIComponent("Quiero un sistema de agentes para mi problema") +
+              demoCtaBtn.target="_blank"; demoCtaBtn.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + encodeURIComponent("Quiero un sistema de agentes para mi problema") +
                 "&body=" + encodeURIComponent("Hola Daniel, probé la demo de agentes debatiendo en tu página con este problema:\n\n«" + problema + "»\n\nQuiero explorar cómo sería ese sistema trabajando con los datos de mi empresa.");
             }
           });
