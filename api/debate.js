@@ -1,6 +1,6 @@
-// Demo multi-agente con Gemini directo de Google.
-// Clave en GEMINI_API_KEY (la pone Daniel en Vercel).
-const MODELOS = [process.env.GEMINI_MODEL, "gemini-2.5-flash-lite", "gemini-2.5-flash"].filter(Boolean);
+// Demo multi-agente con Groq gratuito.
+// Clave en GROQ_API_KEY (la pone Daniel en Vercel).
+const MODELOS = [process.env.GROQ_MODEL, "llama-3.3-70b-versatile", "llama-3.1-8b-instant"].filter(Boolean);
 const AGENTES = [
   { id:"investigador", nombre:"Investigador", system:"Eres el agente Investigador de un sistema multi-agente de Daniel Coy. Analiza el problema: hechos, causas probables, datos que faltan y primera propuesta con agentes de IA e integraciones. Concreto, en espanol, maximo 180 palabras. No inventes datos; marca supuestos." },
   { id:"critico", nombre:"Critico", system:"Eres el agente Critico. Ataca la propuesta del Investigador: costos, riesgos, supuestos debiles, que puede fallar, que falta medir. Directo, en espanol, maximo 150 palabras. Termina con 2-3 exigencias concretas." },
@@ -9,11 +9,10 @@ const AGENTES = [
 async function llamar(apiKey, agente, historial, onToken){
   let ultimo="";
   for(const modelo of MODELOS){
-    const url=`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:streamGenerateContent?alt=sse`;
-    const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},
-      body:JSON.stringify({systemInstruction:{parts:[{text:agente.system}]},
-        contents:[{role:"user",parts:[{text:historial}]}],
-        generationConfig:{maxOutputTokens:700,temperature:0.7}})});
+    const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",
+      headers:{"Content-Type":"application/json",Authorization:`Bearer ${apiKey}`},
+      body:JSON.stringify({model:modelo,stream:true,max_tokens:700,temperature:0.7,
+        messages:[{role:"system",content:agente.system},{role:"user",content:historial}]})});
     if(!res.ok||!res.body){ ultimo=`${modelo}: HTTP ${res.status} ${(await res.text().catch(()=>"")).slice(0,200)}`; continue; }
     const reader=res.body.getReader(), dec=new TextDecoder();
     let buffer="", completo="";
@@ -21,17 +20,17 @@ async function llamar(apiKey, agente, historial, onToken){
       buffer+=dec.decode(value,{stream:true});
       const lineas=buffer.split("\n"); buffer=lineas.pop()||"";
       for(const l of lineas){ const s=l.trim(); if(!s.startsWith("data:"))continue;
-        try{ const j=JSON.parse(s.slice(5).trim());
-          const t=j.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"";
+        const d=s.slice(5).trim(); if(d==="[DONE]")continue;
+        try{ const j=JSON.parse(d); const t=j.choices?.[0]?.delta?.content||"";
           if(t){completo+=t; onToken(t);} }catch{} } }
     if(completo.trim()) return completo;
     ultimo=`${modelo}: respuesta vacia`;
   }
-  throw new Error(ultimo||"Sin respuesta de Gemini");
+  throw new Error(ultimo||"Sin respuesta de Groq");
 }
 export default async function handler(req,res){
   if(req.method!=="POST"){res.status(405).json({error:"Metodo no permitido"});return;}
-  const apiKey=process.env.GEMINI_API_KEY;
+  const apiKey=process.env.GROQ_API_KEY;
   if(!apiKey){res.status(503).json({error:"Demo aun no configurada"});return;}
   const problema=String(req.body?.problema||"").slice(0,500).trim();
   if(problema.length<10){res.status(400).json({error:"Describe tu problema con mas detalle"});return;}
