@@ -1,6 +1,6 @@
 // Demo multi-agente con Groq gratuito.
 // Clave en GROQ_API_KEY (la pone Daniel en Vercel).
-const MODELOS = [process.env.GROQ_MODEL, "llama-3.3-70b-versatile", "llama-3.1-8b-instant"].filter(Boolean);
+const MODELOS = [process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b"].filter(Boolean);
 const AGENTES = [
   { id:"investigador", nombre:"Investigador", system:"Eres el agente Investigador de un sistema multi-agente de Daniel Coy. Analiza el problema: hechos, causas probables, datos que faltan y primera propuesta con agentes de IA e integraciones. Concreto, en espanol, maximo 180 palabras. No inventes datos; marca supuestos." },
   { id:"critico", nombre:"Critico", system:"Eres el agente Critico. Ataca la propuesta del Investigador: costos, riesgos, supuestos debiles, que puede fallar, que falta medir. Directo, en espanol, maximo 150 palabras. Termina con 2-3 exigencias concretas." },
