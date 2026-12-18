@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Daniel Coy — Desarrollador Full Stack en Envigado, Medellín. Desarrollo agent systems de IA que investigan, debaten entre sí, ejecutan tareas y entregan soluciones with evidence and human review. Integraciones API, dashboards y software a medida." />
     <link rel="icon" href="data:," />
-    <title>Daniel Coy — Sistemas de Agentes IA &amp; Full Stack</title>
+    <title>Daniel Coy — AI Agent Systems &amp; Full Stack</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -787,7 +787,7 @@
             <div class="est-result">
               <div class="big"><span id="est-horas">14</span> <small>horas / mes</small></div>
               <p>Eso son <b id="est-dias">22 días laborales al año</b> dedicados a una sola tarea que un agente puede investigar, preparar y dejar lista para que tu equipo solo revise y decida.</p>
-              <a class="btn btn-primary" id="est-cta" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=automatizaciones@danielcoy.work&su=Quiero%20delegar%20una%20tarea%20a%20un%20sistema%20de%20agentes">Quiero delegar esa tarea
+              <a class="btn btn-primary" id="est-cta" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=automatizaciones@danielcoy.work&su=Quiero%20delegar%20una%20tarea%20a%20un%20sistema%20de%20agentes">I want to delegate that task
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
             </div>
@@ -913,11 +913,11 @@
             <div class="demo-head">
               <span class="sec-tag" style="background:rgba(255,255,255,.10); color:var(--teal-bright); border-color:rgba(238,238,233,.28);">Live demo</span>
               <h3>Try it: agents debating live</h3>
-              <p>Escribe un problema real de tu negocio y mira cómo lo trabaja un sistema de agentes de verdad: el <b style="color:#fff;">Researcher</b> structures it, the <b style="color:#fff;">Critic</b> attacks the first proposal — costs, risks, what's missing — and the <b style="color:#fff;">Executor</b> responde a las objeciones y entrega un plan. Sin guion: cada debate responde a lo que tú escribas.</p>
+              <p>Write a real problem from your business y mira cómo lo trabaja un sistema de agentes de verdad: el <b style="color:#fff;">Researcher</b> structures it, the <b style="color:#fff;">Critic</b> attacks the first proposal — costs, risks, what's missing — and the <b style="color:#fff;">Executor</b> responde a las objeciones y entrega un plan. Sin guion: cada debate responde a lo que tú escribas.</p>
             </div>
 
             <form class="demo-form" id="demoForm">
-              <label for="demoProblema">Tu problema, en tus palabras</label>
+              <label for="demoProblema">Your problem, in your words</label>
               <div class="demo-input-row">
                 <textarea id="demoProblema" maxlength="500" rows="3" placeholder="Ej.: Mi taller pierde cotizaciones porque tardamos días en responder; quiero saber qué automatizar primero sin contratar más personal…" aria-describedby="demoCount"></textarea>
                 <button type="submit" class="btn btn-primary demo-start" id="demoStart">
@@ -1131,10 +1131,10 @@
               <label>Cuéntame en dos líneas
                 <textarea id="cf-msg" placeholder="Ej.: Revisamos contratos a mano y se nos escapan cláusulas; quiero agentes que los analicen, contrasten hallazgos y me entreguen cada uno con su cita…" required></textarea>
               </label>
-              <button type="submit" class="btn btn-primary" style="justify-content:center;">Abrir el correo listo para enviar
+              <button type="submit" class="btn btn-primary" style="justify-content:center;">Open the ready-to-send email
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
               </button>
-              <p class="form-note">El botón abre Gmail con el mensaje armado dirigido a automatizaciones@danielcoy.work. Nada se envía sin que tú lo confirmes.</p>
+              <p class="form-note">The button opens Gmail with the message ready, addressed to automatizaciones@danielcoy.work. Nothing is sent without your confirmation.</p>
             </form>
           </div>
         </div>
@@ -1146,7 +1146,7 @@
         <span>© 2026 Daniel Coy Muñoz · Danic TechDev · danielcoy.work — Envigado, Colombia</span>
         <nav aria-label="Enlaces del pie">
           <a href="#servicios">Services</a>
-          <a href="#casos">Casos</a>
+          <a href="#casos">Cases</a>
           <a href="#contacto">Contact</a>
           <a href="https://www.linkedin.com/in/daniel-coy-techdev/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/Theda7136" target="_blank" rel="noopener">GitHub</a>
@@ -1323,7 +1323,7 @@
           copyBtn.addEventListener("click", function(){
             function done(){
               copyBtn.textContent = "¡Copiado!";
-              if (copyMsg) copyMsg.textContent = "Correo copiado al portapapeles.";
+              if (copyMsg) copyMsg.textContent = "Email copiado al portapapeles.";
               setTimeout(function(){ copyBtn.textContent = "Copy email"; }, 2400);
             }
             if (navigator.clipboard && navigator.clipboard.writeText){
@@ -1423,15 +1423,15 @@
           debatiendo = false;
           if (demoTimer){ clearInterval(demoTimer); demoTimer = null; }
           if (demoStart) demoStart.disabled = false;
-          if (demoStartTxt) demoStartTxt.textContent = "Iniciar otro debate";
+          if (demoStartTxt) demoStartTxt.textContent = "Start another debate";
           Object.keys(AGENTES).forEach(function(k){
             var card = AGENTES[k];
             if (!card) return;
-            if (card.classList.contains("active")) setAgentState(card, "done", "Listo");
+            if (card.classList.contains("active")) setAgentState(card, "done", "Ready");
           });
           setBar(100);
           if (ok){
-            if (demoEstado) demoEstado.textContent = "Debate terminado. El Executor cerró con el plan final.";
+            if (demoEstado) demoEstado.textContent = "Debate finished. The Executor closed with the final plan.";
             if (demoCta) demoCta.classList.add("show");
           }
         }
@@ -1465,7 +1465,7 @@
             debatiendo = true;
             demoSegs = 0;
             if (demoStart) demoStart.disabled = true;
-            if (demoStartTxt) demoStartTxt.textContent = "Debatiendo…";
+            if (demoStartTxt) demoStartTxt.textContent = "Debating…";
             if (demoEstado) demoEstado.textContent = "Conectando con los agentes…";
             if (demoRound) demoRound.textContent = "1";
             demoTimer = setInterval(function(){
@@ -1479,9 +1479,9 @@
 
             function activar(key){
               if (activo === key) return;
-              if (activo && AGENTES[activo]) setAgentState(AGENTES[activo], "done", "Listo");
+              if (activo && AGENTES[activo]) setAgentState(AGENTES[activo], "done", "Ready");
               activo = key;
-              if (AGENTES[key]) setAgentState(AGENTES[key], "active", "Escribiendo…");
+              if (AGENTES[key]) setAgentState(AGENTES[key], "active", "Writing…");
               setBar(key==="investigador"?18:key==="critico"?52:84);
             }
             function manejarEvento(datos){
@@ -1507,7 +1507,7 @@
                 var body = AGENTES[key].querySelector(".agent-body");
                 body.textContent = (body.textContent + texto).replace(/\*\*/g,"").replace(/(^|\n)\* /g,"$1- ");
                 body.scrollTop = body.scrollHeight;
-                if (demoEstado) demoEstado.textContent = "Los agentes están debatiendo tu problema…";
+                if (demoEstado) demoEstado.textContent = "The agents are debating your problem…";
               }
             }
 
@@ -1517,7 +1517,7 @@
               body: JSON.stringify({ problema: problema, idioma: "en" })
             }).then(function(res){
               if (!res.ok || !res.body) throw new Error("HTTP " + res.status);
-              if (demoEstado) demoEstado.textContent = "Los agentes están debatiendo tu problema…";
+              if (demoEstado) demoEstado.textContent = "The agents are debating your problem…";
               var reader = res.body.getReader();
               var decoder = new TextDecoder("utf-8");
               var buffer = "";
