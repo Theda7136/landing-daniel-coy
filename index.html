@@ -126,7 +126,7 @@
         display:flex; align-items:center; min-height:48px; color:var(--on-navy); text-decoration:none;
         font-weight:700; border-top:1px solid var(--navy-line); padding:4px 2px;
       }
-      @media (max-width:860px){
+      @media (max-width:860px){ .lang-pill{display:inline-flex !important;align-items:center;justify-content:center;min-width:44px;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font-weight:800;font-size:13px;margin-left:auto;margin-right:10px}
         nav.links, .nav .nav-cta{ display:none; }
         #menuBtn{ display:inline-flex; }
         header.nav{ background:color-mix(in srgb, var(--navy) 88%, transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom-color:var(--navy-line); }
@@ -636,7 +636,7 @@
         <a class="nav-cta" href="#contacto">Hablemos
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <a href="/en.html" aria-label="Language" style="display:none" class="lang-pill">EN</a><button id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
